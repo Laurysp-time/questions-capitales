@@ -1,6 +1,6 @@
 import sys
 from random import randint
-from os.path import exists #C'est juste pour dire si le fichier n'existe pas.(sans causer exprès FileExistsError)
+from os.path import exists,dirname
 entryLenght = len(sys.argv) 
 if entryLenght == 1 :
     print("\nInformation: Ce script a pour but d'être utilisé dans le terminal, avec des paramètres additionnels.\n") #NOTE : même s'il  y a moyen de faire sans.
@@ -315,7 +315,7 @@ def savingIn (data : str,fileName : str = "CapitalesSave.csv", maxTries : int = 
             opened = True
         except FileExistsError:
             dname = fileName.split(".") # séparer de l'extension
-            name = dname[0] + "("+ str(tries) + ")" +"." + dname[1]   
+            name = "".join(dname[:-1]) + "("+ str(tries) + ")" +"." + dname[-1]   
         except Exception as e:
             print("La sauvegarde s'est mal passée. Erreur :"+type(e).__name__)  
             break
@@ -331,7 +331,6 @@ def savingIn (data : str,fileName : str = "CapitalesSave.csv", maxTries : int = 
         print("La sauvegarde des données s'est mal passée : ",end="")
         print(type(e).__name__)
         return 
-    else : return 
  
     
 def selecting(resultList : list[tuple[int,bool]] ,informations : list[str], filter : int = 0)->str :
@@ -366,7 +365,7 @@ def proposeSaving(results : tuple[int,list], informations : list[tuple],saveType
         print("Nombre non attendu. Sauvegarde refusée.")
         return
     
-    selection = selecting(results[1],informations,(saveType-1))#HACK : [1] car [0] est le nombre de bons...
+    selection = selecting(results[1],informations,(saveType-1))#HACK : [1] car [0] est le nombre de bonnes réponses...
     selectedData = selection#savingDataEncoding(selection)
     if saveMode is None :
         answer = input("Créer (1) ou utiliser (écrasement : 2, ajout :3) un fichier pour la sauvegarde ? ").strip()
@@ -420,7 +419,6 @@ def main() :
     capFile = fileTaker(infoFileName)
     if capFile is None :
         sys.exit()
-
     countriesInfos = (capFile.read().split("\n"))
     capFile.close()
     results = randomAsking(questionNumber, countriesInfos, mode)
