@@ -4,7 +4,7 @@
 All the text and comments are in french, but the code is in English. I don't know why.
 <br>
 Ask a number of time a random capital and country to know about.
-<br><i><b> I do not think coming back on it.</b></i>
+<br><i><b> I do not think coming back on it.</b></i> (I think i may often take back this sentence)
 <br> I've already implemented a lot of features and I think it's enough for a small project...
 <br> It is possible to do  2 types of questions, on 4 settings, and a simple saving system is given for the used Countries.
 <br> These Informations are to give to the program at it's launch. like : <code>'<b><i>python</i> capitales.py 2 1</b>'</code>
@@ -12,10 +12,10 @@ Ask a number of time a random capital and country to know about.
 <h3 align=center>The sign system :</h3>
 <table align=center>
     <tr>
-        <td><b><h4>Variable</h4></b></td>
-        <td><b><h4>Entry Data Type</h4></b></td>
-        <td><b><h4>Description</h4></b></td>
-        <td><b><h4>Shortcut</h4></b></td>
+        <td><b><h4 align=center>Variable</h4></b></td>
+        <td><b><h4 align=center>Entry Data Type</h4></b></td>
+        <td><b><h4 align=center>Description</h4></b></td>
+        <td><b><h4 align=center>Shortcut</h4></b></td>
     </tr>
     <tr>
         <td><b>Question number</b></td>
@@ -66,9 +66,11 @@ Ask a number of time a random capital and country to know about.
         <td><b>/:</b>(<i>composition</i>)</td>
     </tr>
 </table>
-<br>In the system, the <b><i>unmarked</i></b> information will have less importance, <br> as the signed ones can be placed anywhere (as long there's spacing)
-<br><br> Each data type is processed apart from another, <br>in example, <code><i><b>1 2 3</b></i></code> <br>equals <i><b><code>/s:3 /m:2 /n:1</code></b></i>, <br>equals <i><b><code>2 /n:1 3</code></b></i>, <br>and <i><b><code>1 2 3 4</code></b></i> it <b>induce the end of the script</b> (too much of the same type : int).
+<br>In the system, the <b><i>unmarked</i></b> information will have less importance, 
+<br> as the signed ones can be placed anywhere (as long there's spacing)
+<br><br> Each data type is processed apart from another, 
+<br>in example, <code><i><b>1 2 3</b></i></code> <br>equals <i><b><code>/sm:3 /m:2 /n:1</code></b></i>, <br>equals <i><b><code>2 /n:1 3</code></b></i>, <br>and <i><b><code>1 2 3 4</code></b></i> it <b>induce the end of the script</b> (too much of the same type : int).
 <br> A data type does not affect another. Between types, order don't matter.
 <br>
 <br>I <b>have</b> implemented the save type. Also it is possible now to pass questions to tell the default response. 
-<br>There is <b>much</b> left to do but I will leave that way, at least for a moment.
+<br>There may be <b>something</b> left to do but I will leave that way, for a moment.
