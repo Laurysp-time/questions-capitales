@@ -35,7 +35,13 @@ Ask a number of time a random capital and country to know about.
         <td><i>int</i></td>
         <td>Gives a choice between 3 saving modes :
         <br>-<b>1</b>:Create a new file; -<b>2-3</b>:Using an existing(appending or wrinting) </td>
-        <td><b>/s:</b>(<i>number</i>)</td>
+        <td><b>/sm:</b>(<i>number</i>)</td>
+    </tr>
+    <tr>
+        <td>Save Type</td>
+        <td><i>int</i></td>
+        <td>-<b>1</b>: saves all the data; -<b>2</b>: saves wins; -<b>3</b>: saves losses </td>
+        <td><b>/st:</b>(<i>number</i>)</td>
     </tr>
     <tr>
         <td><b>Origin File</b></td>
@@ -63,5 +69,6 @@ Ask a number of time a random capital and country to know about.
 <br>In the system, the <b><i>unmarked</i></b> information will have less importance, <br> as the signed ones can be placed anywhere (as long there's spacing)
 <br><br> Each data type is processed apart from another, <br>in example, <code><i><b>1 2 3</b></i></code> <br>equals <i><b><code>/s:3 /m:2 /n:1</code></b></i>, <br>equals <i><b><code>2 /n:1 3</code></b></i>, <br>and <i><b><code>1 2 3 4</code></b></i> it <b>induce the end of the script</b> (too much of the same type : int).
 <br> A data type does not affect another. Between types, order don't matter.
-<br><br>I could implement the saveType but, I <b>can</b> not to.
+<br>
+<br>I <b>have</b> implemented the save type. Also it is possible now to pass questions to tell the default response. 
 <br>There is <b>much</b> left to do but I will leave that way, at least for a moment.
