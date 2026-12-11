@@ -69,7 +69,7 @@ Ask a number of time a random capital and country to know about.
 <br>In the system, the <b><i>unmarked</i></b> information will have less importance, 
 <br> as the signed ones can be placed anywhere (as long there's spacing)
 <br><br> Each data type is processed apart from another, 
-<br>in example, <code><i><b>1 2 3</b></i></code> <br>equals <i><b><code>/sm:3 /m:2 /n:1</code></b></i>, <br>equals <i><b><code>2 /n:1 3</code></b></i>, <br>and <i><b><code>1 2 3 4</code></b></i> it <b>induce the end of the script</b> (too much of the same type : int).
+<br>in example, <code><i><b>1 2 3</b></i></code> <br>equals <i><b><code>/sm:3 /m:2 /n:1</code></b></i>, <br>equals <i><b><code>2 /n:1 3</code></b></i>, <br>and <i><b><code>1 2 3 4 5</code></b></i> it <b>induce the end of the script</b> (too much of the same type : int).
 <br> A data type does not affect another. Between types, order don't matter.
 <br>
 <br>I <b>have</b> implemented the save type. Also it is possible now to pass questions to tell the default response. 
