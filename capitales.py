@@ -3,9 +3,9 @@ from random import randint
 from os.path import exists,dirname
 entryLenght = len(sys.argv) 
 if entryLenght == 1 :
-    print("\nInformation: Ce script a pour but d'être utilisé dans le terminal, avec des paramètres additionnels.\n") #NOTE : même s'il  y a moyen de faire sans.
+    print("\nInformation: Ce script peut être utilisé dans le terminal avec des paramètres additionnels.\n") 
 if entryLenght > 6  :
-    print("Ce script ne peut fonctionner avec plus de 6 arguments pour l'instant.")#se serait fait bloquer plus tard. on sauve du temps
+    print("Ce script ne peut fonctionner avec plus de 7 arguments pour l'instant.")#se serait fait bloquer plus tard. on sauve du temps
     sys.exit()
 
 
@@ -20,7 +20,7 @@ def getTwoLists(list : list[str]) -> tuple[list[int], list[str]] :
         else : stringList.append(string)
     return (intList,stringList)
 
-rules = ["/n:","/m:","/s:","/of:","/sf:","/:"]#nombre;mode;savemode;originFile;saveFile;specifications
+
 def fill(list1 : list, list2 : list, rElement = None, appAtFull : bool | None = False) -> list :
     """Remplis d'un liste selon une autre, les espaces considérés comme vides.
     ~
@@ -66,7 +66,7 @@ def understand(list: list[str],guide : list[str],gap :str | None = None) :
     return (indicatedList, notIndicated) #pour éviter que ce qui n'est pas indiqué soit effacé.
 
 
-def refering(args : tuple, l : list) : #sert à rien ? il faut les None, je crois, pour les questions. On retire les questions ?
+def refering(*args : int|None, l : list) : #sert à rien ? il faut les None, je crois, pour les questions. On retire les questions ?
     """Permet d'affecter à un tuple d'arguments une liste et de garder la valeur d'un élément si son parallèle vaut None. 
     ~
     si le nombre des arguments donnés dépasse le nombre d'objets dans liste, il ne renvoie pas d'erreur."""
@@ -116,17 +116,19 @@ def listBool(entry : str, guide : tuple) :
 
 def useInputs() -> tuple :
     """Petit ajustement d'encapsulation pour ne pas avoir trop de variables globales."""
+    rules = ["/n:","/m:","/sm:","/st:","/of:","/sf:","/:"]#nombre;mode;savemode;originFile;saveFile;specifications
     entries,unsigned = understand(sys.argv[1:],rules) #le premier est le script. je crois. Donc on ne le compte pas.
     unsignI,unsignS = getTwoLists(unsigned)#Int,String
 
-    entryInts = fill(toIntVerify(entries[:3]),unsignI) #fill vérifie aussi si les variables sont en trop grand nombre
-    entryStrings = fill(entries[3:], unsignS)
+    pivotPoint = 4#est aussi le nombre de Int
+    entryInts = fill(toIntVerify(entries[:pivotPoint]),unsignI) #fill vérifie aussi si les variables sont en trop grand nombre
+    entryStrings = fill(entries[pivotPoint:], unsignS)
 
     defaultSaveName = "CapitalesSave.csv"#On peut le laisser pour la compréhension...
     infoFileName : str = "Capitales.csv"
     saveFileName : str = None
     spécifications_Str : str = None #Peut-on faire qu'il prenne tous les trucs qui suivent, avec et/ou sans espaces ?
-    infoFileName,saveFileName,spécifications_Str = refering((infoFileName,saveFileName,spécifications_Str),entryStrings)
+    infoFileName,saveFileName,spécifications_Str = refering(infoFileName,saveFileName,spécifications_Str,l=entryStrings)
     #vérifie que si on a marqué sans valeur, on mette la valeur déjà mise
 
     spécifications_bool : list [bool]= listBool(spécifications_Str,["r","e","S"])
@@ -139,7 +141,7 @@ def useInputs() -> tuple :
 
     questionNumber : int = 3
     mode : int= 1
-    questionNumber,mode,saveMode = refering((questionNumber,mode,saveMode),entryInts) 
+    questionNumber,mode,saveMode,saveType = refering(questionNumber,mode,saveMode,saveType,l=entryInts) 
     return infoFileName,saveFileName,spécifications_bool,questionNumber,mode,saveMode,saveType
 
 def parse(text:str) -> tuple[str|None,str,tuple[str,str|None]]|None : 
@@ -263,11 +265,11 @@ def randomAsking(number : int , informations : list, mode : int = 1) -> tuple [i
         index = usableList[radex]
         info = parse(informations[index])
         if not(info is None) :
-            print()
             if mode != 3 : succeed = ask(info)
             else : succeed = ask(info,n)
             if succeed : score += 1
             usedList.append((index,succeed))
+            print()
             n += 1
         usableList.pop(radex) #pour ne pas le retrouver
         nU -= 1
@@ -288,7 +290,7 @@ def resultPrint(usedList : list[tuple[int,bool]],informations: list[tuple]) :
         else : print("-échoué-")
 
 
-def savingAt(Data : str,Filename :str = "CapitalesSave.csv",mode : str = "w") -> bool :
+def savingAt(Data : str,Filename :str ,mode : str = "w") -> bool :
     """sauvegarde un ficher à un emplacement, mode écrasement et mode ajout."""
     if not exists(Filename) :
         print("le fichier n'existait pas, mais est en cours de création.")
@@ -350,17 +352,29 @@ def selecting(resultList : list[tuple[int,bool]] ,informations : list[str], filt
     return data
 
 
-def proposeSaving(results : tuple[int,list], informations : list[tuple],saveType : int|None = None, saveMode : int|None = None, saveFileName : str |None = None, defaultSaveName = "CapitalesSave.csv") :
+def proposeSaving(results : tuple[int,list], informations : list[tuple],saveType : int|None , saveMode : int|None , saveFileName : str |None ,saving : bool = False ,defaultSaveName = "CapitalesSave.csv") :
     """Une fonction simple qui permet de poser des questions pour la sauvegarde et sauvegarder"""
-    if saveType is None :
-        answer = (input("Veux-tu sauvegader la session ?\nSi oui,quelle partie des résultats ?\n 1 = Tout, 2 = réussites, 3 = échecs ? ")).strip()
+    if not  saving :
+        answer = (input("Veux-tu sauvegader la session ? 1,pass / 0 ")).strip()
         if not answer.isdigit() :
             if len(answer) != 0 :
-                print("Format de chiffres non reconnu. ce sera un non.")
+                print("Format de chiffres non reconnu.")
+                return
             else :
-                print("Sauvegarde refusée.")
+                saving = True
+        else : saving = int(answer) == 1
+    if not saving :
+        print("savegarde refusée.")
+        return
+    
+    if saveType is None :
+        answer = input("Quelle partie des résultats ?\n 1 = Tout, 2 = réussites, 3 = échecs ? ").strip()
+        saveType = 1
+        if answer.isdigit() :
+            saveType = int(answer)
+        elif len(answer) != 0 :
+            print("format de chiffre non reconnu.")
             return
-        saveType = int(answer)
     if saveType < 1 or saveType > 4 :
         print("Nombre non attendu. Sauvegarde refusée.")
         return
@@ -372,7 +386,7 @@ def proposeSaving(results : tuple[int,list], informations : list[tuple],saveType
         if answer.isdigit() :
             saveMode = int(answer)
         else :
-            print("Format de nombre non reconnu. Création d'un nouveau fichier. ")
+            if len(answer) != 0 : print("Format de nombre non reconnu. Création d'un nouveau fichier. ")
             saveMode = 1
     if saveMode < 1 or saveMode > 3 :
             print("Valeur de mode de sauvegarde non attendue : Création de fichier choisie par défaut.")
@@ -427,5 +441,5 @@ def main() :
         print()
         resultPrint(results[1],countriesInfos)
         print()
-    if not spécifications_bool[1] : proposeSaving(results,countriesInfos,saveType,saveMode,saveFileName) 
+    if not spécifications_bool[1] : proposeSaving(results,countriesInfos,saveType,saveMode,saveFileName,spécifications_bool[2]) 
 main()
